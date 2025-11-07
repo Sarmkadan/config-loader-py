@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "config-loader-py"
+version = "1.0.0"
+description = "Hierarchical config loader - YAML/JSON/TOML/.env merge, hot reload, typed, validation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Vladyslav Zaiets", email = "rutova2@gmail.com" },
+]
+keywords = ["config", "yaml", "json", "toml", "dotenv", "environment", "settings", "loader"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+toml = ["tomli>=2.0; python_version < '3.11'"]
+all = [
+    "PyYAML>=6.0",
+    "tomli>=2.0; python_version < '3.11'",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "PyYAML>=6.0",
+    "tomli>=2.0; python_version < '3.11'",
+    "mypy>=1.0",
+    "ruff>=0.1",
+]
+
+[project.urls]
+Homepage = "https://sarmkadan.com"
+Repository = "https://github.com/Sarmkadan/config-loader-py"
+"Bug Tracker" = "https://github.com/Sarmkadan/config-loader-py/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["config_loader_py"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "config_loader_py/",
+    "tests/",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
